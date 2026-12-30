@@ -1,148 +1,923 @@
 
-<p>
-    Ritika, first of all, I am genuinely sorry
-    for everything I've done wrong, for all the
-    times I've annoyed you, for every silly thing
-    I've said, and for all those moments when
-    my words or actions might have hurt you.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ritika — A Little Surprise</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f1b4d0;
+    --soft: #d9c6d9;
+    --muted: #a99bac;
+    --bg: #100d19;
+    --glass: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at 10% 10%, #69344d55, transparent 40%),
+      radial-gradient(ellipse at 90% 60%, #49356c55, transparent 45%),
+      radial-gradient(ellipse at 40% 100%, #57354c33, transparent 40%),
+      var(--bg);
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: .15; }
+    50% { opacity: .9; }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid var(--border);
+    background: rgba(16,13,25,.55);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--pink);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    margin-left: 20px;
+    transition: .3s;
+}
+
+nav a:hover { color: white; }
+
+.hero {
+    min-height: 670px;
+    padding: 120px 20px 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1.5s ease;
+}
+
+.eyebrow {
+    color: var(--pink);
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: var(--pink);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 560px;
+    margin: 30px auto;
+    color: var(--soft);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(120deg,#e99cbd,#a77cc9);
+    color: white;
+    padding: 15px 30px;
+    border: 0;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #e99cbd44;
+}
+
+.scroll-note {
+    margin-top: 65px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.section {
+    max-width: 1120px;
+    padding: 90px 25px;
+    margin: auto;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    margin-bottom: 38px;
+}
+
+.section-heading small {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display',serif;
+    font-weight: 400;
+    font-size: clamp(35px,5vw,55px);
+    margin-top: 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 12px;
+    max-width: 650px;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #e99cbd77;
+    background: rgba(255,255,255,.09);
+}
+
+.card.wide {
+    grid-column: 1/-1;
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 23px;
+}
+
+.card-label {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 29px;
+    font-weight: 400;
+    color: #f4c4d9;
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #d0c4d3;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.number {
+    position: absolute;
+    right: 25px;
+    bottom: 8px;
+    color: #ffffff08;
+    font-family: 'Playfair Display',serif;
+    font-size: 65px;
+}
+
+.divider {
+    height: 1px;
+    max-width: 700px;
+    margin: 15px auto;
+    background: linear-gradient(90deg,transparent,#e99cbd55,transparent);
+}
+
+.quote-section {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.quote-section h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(28px,5vw,49px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: #f5c4da;
+}
+
+.quote-section p {
+    color: var(--muted);
+    margin-top: 25px;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.doctor-card {
+    text-align: center;
+    padding: 55px 35px;
+    background: linear-gradient(140deg,#3c345c88,#8e496b33);
+    border: 1px solid #e99cbd44;
+    border-radius: 25px;
+}
+
+.doctor-card .icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.doctor-card h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(32px,5vw,50px);
+    font-weight: 400;
+    color: #f4bfd6;
+}
+
+.doctor-card p {
+    max-width: 650px;
+    margin: 22px auto;
+    color: #dfd2e0;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.heart-line {
+    color: #f1b4d0;
+    font-size: 23px;
+    margin-top: 20px;
+}
+
+.final {
+    max-width: 850px;
+    margin: 70px auto 110px;
+    padding: 70px 35px;
+    border: 1px solid #e99cbd55;
+    border-radius: 28px;
+    text-align: center;
+    background: linear-gradient(145deg,#9c53782b,#6c498c2b);
+}
+
+.final h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(38px,6vw,65px);
+    font-weight: 400;
+    color: #f4c2d8;
+    line-height: 1.3;
+}
+
+.final p {
+    color: #d6c8d9;
+    max-width: 620px;
+    margin: 25px auto;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.infinity {
+    font-size: 65px;
+    color: #f1b4d0;
+    margin: 20px 0;
+}
+
+#secret {
+    display: none;
+    max-width: 550px;
+    margin: 35px auto 0;
+    color: #f5c4da;
+    line-height: 2;
+    animation: appear 1s ease;
+}
+
+.signature {
+    font-family: 'Playfair Display',serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--pink);
+    margin-top: 25px;
+}
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: #95879a;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:700px) {
+    nav { padding: 18px 5%; }
+    nav a { margin-left: 10px; font-size: 10px; }
+    .hero { min-height: 570px; padding: 90px 20px; }
+    .section { padding: 65px 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; }
+    .card { padding: 28px; }
+    .final { margin: 45px 18px 75px; padding: 50px 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div id="stars"></div>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">N & R ♡</div>
+    <div>
+        <a href="#thankyou">Thank You</a>
+        <a href="#sorry">I'm Sorry</a>
+        <a href="#future">Our Year</a>
+    </div>
+</nav>
+
+<!-- WELCOME -->
+<header class="hero">
+
+    <div class="hero-content">
+        <div class="eyebrow">A LITTLE SOMETHING FOR YOU · 2027</div>
+
+        <h1>Dear <span>Ritika,</span><br>Here's to us.</h1>
+
+        <p class="hero-description">
+            Before another year begins, I wanted to
+            put a few things into words. A little
+            gratitude, a little apology, a few wishes
+            and a whole lot of appreciation for you.
+        </p>
+
+        <a href="#thankyou" class="btn">
+            Begin our little story ↓
+        </a>
+
+        <div class="scroll-note">MADE WITH LOVE · FROM NIMISH</div>
+    </div>
+
+</header>
+
+<div class="divider"></div>
+
+<!-- THANK YOU -->
+<section class="section" id="thankyou">
+
+    <div class="section-heading">
+        <small>CHAPTER 01 · GRATITUDE</small>
+        <h2>First of all, Thank You.</h2>
+        <p>
+            Some people enter our lives and make
+            ordinary days feel a little less ordinary.
+            You became one of those people for me.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">♡</div>
+            <div class="card-label">01 — YOUR PRESENCE</div>
+            <h3>Thank you for coming into my life.</h3>
+            <p>
+                Thank you for coming into my life, Ritika.
+                You are genuinely one of the kindest
+                people I've ever known, with such a
+                beautiful soul. I'm really grateful
+                that our paths crossed and that I got
+                the opportunity to know someone like you.
+            </p>
+            <div class="number">01</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌷</div>
+            <div class="card-label">02 — OUR FRIENDSHIP</div>
+            <h3>Thank you for becoming my friend.</h3>
+            <p>
+                Thank you for every conversation,
+                every random topic, every laugh and
+                every little moment. Even the simplest
+                conversations have become something
+                I genuinely look forward to.
+                I'm really glad we became friends.
+            </p>
+            <div class="number">02</div>
+        </div>
+
+        <div class="card wide">
+            <div class="card-icon">✨</div>
+            <div class="card-label">03 — WHAT YOU MEAN TO ME</div>
+            <h3>You made a difficult year better.</h3>
+            <p>
+                This year hasn't exactly been the easiest
+                for me. There have been moments of pain,
+                disappointment, loneliness and days when
+                everything seemed a little too difficult.
+
+                <br><br>
+
+                But somehow, your presence made things
+                a little better. You brought smiles into
+                days that weren't particularly happy.
+                You gave me conversations to look forward
+                to and made an otherwise difficult year
+                feel a little less difficult.
+
+                <br><br>
+
+                Sometimes people make a difference in
+                someone else's life without even realising
+                it. You have done exactly that for me.
+                I don't think I can ever properly explain
+                how much I appreciate it.
+
+                <br><br>
+
+                Thank you for being you, Ritika.
+                I'm genuinely, genuinely glad you
+                came into my life.
+            </p>
+            <div class="number">03</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- APOLOGY -->
+<section class="section" id="sorry">
+
+    <div class="section-heading">
+        <small>CHAPTER 02 · A LITTLE APOLOGY</small>
+        <h2>And I'm genuinely sorry.</h2>
+        <p>
+            Because a friendship that matters deserves
+            honesty, understanding and a little effort.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🥺</div>
+            <div class="card-label">01 — MY MISTAKES</div>
+            <h3>I'm sorry for everything.</h3>
+            <p>
+                I'm sorry for all the times I've annoyed
+                you, for everything I've said wrong,
+                for my thoughtless words and for all
+                those little moments when I might have
+                hurt your feelings. I know I can be
+                annoying sometimes, and I genuinely
+                want to become a better friend.
+            </p>
+            <div class="number">01</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤍</div>
+            <div class="card-label">02 — MY LITTLE TEASING</div>
+            <h3>About that Dayan thing...</h3>
+            <p>
+                Calling you Dayan, teasing you and
+                annoying you over the smallest things
+                is my silly way of showing affection.
+                I genuinely love talking to you, and
+                sometimes this little teasing just
+                becomes my language of caring and love.
+                But if something ever hurts you,
+                please know that I'm truly sorry.
+            </p>
+            <div class="number">02</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💌</div>
+            <div class="card-label">03 — PLEASE TELL ME</div>
+            <h3>You can always tell me.</h3>
+            <p>
+                If something bothers you, if I'm being
+                too annoying or if I say something wrong,
+                please tell me. You can tell me lightly.
+                I'll listen, understand and genuinely
+                try to improve. I never want you to
+                feel uncomfortable just because I
+                don't realise I've made a mistake.
+            </p>
+            <div class="number">03</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌙</div>
+            <div class="card-label">04 — A LITTLE CONFESSION</div>
+            <h3>I overthink sometimes.</h3>
+            <p>
+                Sometimes I get scared when people
+                become distant without explaining
+                what went wrong. Maybe it's because
+                I've experienced that feeling before.
+                I know I have flaws, but I really
+                value the people who become a part
+                of my life, and I don't want small
+                misunderstandings between us.
+            </p>
+            <div class="number">04</div>
+        </div>
+
+        <div class="card wide">
+            <div class="card-icon">❤️</div>
+            <div class="card-label">05 — WHAT I WANT YOU TO KNOW</div>
+            <h3>I'm not saying goodbye. I'm hoping for more.</h3>
+            <p>
+                Please don't misunderstand this apology.
+                I'm not saying all this because I want
+                to create distance or because I'm
+                preparing to say goodbye. That's
+                genuinely the last thing I want.
+
+                <br><br>
+
+                I don't want this friendship to become
+                just another beautiful memory from the
+                past. I want more chapters, more random
+                calls, more silly arguments, more
+                laughter and more conversations that
+                somehow continue for hours.
+
+                <br><br>
+
+                I want us to understand each other,
+                grow together, celebrate our achievements
+                and support each other through difficult
+                days. I don't expect perfection.
+                I just want us to communicate,
+                learn from our mistakes and keep
+                this beautiful bond alive.
+
+                <br><br>
+
+                I'm really sorry for everything I've
+                done wrong, intentionally or
+                unintentionally. I care about you
+                and this friendship so much, and
+                I genuinely want to take care of it.
+            </p>
+            <div class="number">05</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+    <h2>
+        "I don't want this to be just another
+        friendship that becomes a memory.
+        I want us to keep making memories."
+    </h2>
+    <p>— SOMETHING I REALLY MEAN · NIMISH</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- DOCTOR SECTION -->
+<section class="section">
+
+    <div class="section-heading">
+        <small>CHAPTER 03 · YOUR DREAMS</small>
+        <h2>A little something about your future.</h2>
+    </div>
+
+    <div class="doctor-card">
+
+        <div class="icon">🩺</div>
+
+        <h2>To my future doctor.</h2>
+
+        <p>
+            Ritika, I genuinely believe you're going
+            to become a great doctor. Not just a doctor
+            with a degree, but someone who makes a
+            real difference in people's lives.
+
+            <br><br>
+
+            I hope you achieve everything you've
+            dreamed of. I hope you get through every
+            difficult exam, every sleepless night,
+            every challenge and every moment when
+            you doubt yourself.
+
+            <br><br>
+
+            There will probably be days when studying
+            feels exhausting, when things don't go
+            according to plan and when you question
+            whether you're doing enough. On those days,
+            I hope you remember how capable you are
+            and how far you've already come.
+
+            <br><br>
+
+            Keep believing in yourself, keep working
+            towards your dreams and never underestimate
+            what you're capable of achieving.
+
+            <br><br>
+
+            <strong>
+                You will become a great doctor,
+                Ritika. Honestly, the best doctor I know.
+                And I hope one day I get to say
+                that I knew you long before the world
+                knew what an amazing doctor you became.
+            </strong>
+        </p>
+
+        <div class="heart-line">♡</div>
+
+    </div>
+
+</section>
+
+<!-- NEW YEAR -->
+<section class="section" id="future">
+
+    <div class="section-heading">
+        <small>CHAPTER 04 · A BRAND NEW CHAPTER</small>
+        <h2>Let's make this year beautiful.</h2>
+        <p>
+            A new year brings another opportunity
+            to create memories and experience
+            things we've never experienced before.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🌸</div>
+            <div class="card-label">01 — MORE MEMORIES</div>
+            <h3>More moments together.</h3>
+            <p>
+                More endless conversations, random
+                calls, silly jokes, laughter and
+                those unexpected moments that
+                somehow become the best memories.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌍</div>
+            <div class="card-label">02 — NEW EXPERIENCES</div>
+            <h3>All the things we planned.</h3>
+            <p>
+                I hope we get to do all the things
+                we've talked about, explore new
+                places, try new things and create
+                stories that we'll remember
+                for a very long time.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⭐</div>
+            <div class="card-label">03 — OUR DREAMS</div>
+            <h3>Watching each other grow.</h3>
+            <p>
+                I hope this year brings you closer
+                to your dreams. I want to see you
+                succeed, achieve your goals and
+                celebrate every little victory.
+                You deserve so many beautiful things.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤝</div>
+            <div class="card-label">04 — OUR FRIENDSHIP</div>
+            <h3>Always understanding.</h3>
+            <p>
+                Let's keep communicating, supporting
+                each other and learning from our
+                mistakes. More patience, more
+                understanding and hopefully
+                fewer misunderstandings!
+            </p>
+        </div>
+
+        <div class="card wide">
+            <div class="card-icon">🥂</div>
+            <div class="card-label">05 — ONE BIG WISH</div>
+            <h3>Let's start a great year together.</h3>
+            <p>
+                I don't know everything this year
+                has waiting for us, but I genuinely
+                hope it brings us countless reasons
+                to smile. Let's make the most of it,
+                enjoy the little things, chase our
+                dreams, laugh at our stupid jokes
+                and create memories worth keeping.
+
+                <br><br>
+
+                Here's to a year of happiness,
+                success, adventures, beautiful
+                conversations and a friendship
+                that keeps getting stronger.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ETERNITY -->
+<section class="final">
+
+    <div class="eyebrow">ONE LAST THING, RITIKA</div>
+
+    <div class="infinity">∞</div>
+
+    <h2>Not just this year.<br>But till eternity.</h2>
+
+    <p>
+        I want this friendship to have countless
+        more chapters. I want us to look back
+        years from now and remember all the
+        silly things, the conversations, the
+        laughter and the memories we made.
+
+        <br><br>
+
+        I want to keep cheering for your success,
+        annoying you with my silly jokes,
+        listening to your stories and being
+        someone you can share your happiness
+        and difficult days with.
+
+        <br><br>
+
+        I don't know exactly what the future
+        holds, but I really hope it holds
+        a long, beautiful friendship for us.
+
+        <br><br>
+
+        Thank you for entering my life.
+        Thank you for this bond.
+        I'm sorry for all my mistakes.
+        And here's to everything still waiting
+        for us.
+
+    </p>
+
+    <button class="btn" id="surpriseButton" onclick="reveal()">
+        One last little surprise ♡
+    </button>
+
+    <div id="secret">
+        <h2 style="font-size:35px">Here's to us, Ritika.</h2>
+
+        <p>
+            May you achieve every dream you've
+            ever had. May life be kind to you.
+            May you always find reasons to smile.
+
+            <br><br>
+
+            And may we have a thousand more
+            conversations, a million more laughs
+            and memories that last a lifetime.
+
+            <br><br>
+
+            Happy New Year, Ritika.
+            Let's make this one unforgettable.
+
+            <br><br>
+
+            <strong>With lots of affection,</strong>
+        </p>
+
+        <div class="signature">Nimish ♡</div>
+    </div>
+
+</section>
+
+<footer>
+    MADE WITH LOVE · NIMISH → RITIKA · 2027
     <br><br>
+    A LITTLE REMINDER OF A BEAUTIFUL FRIENDSHIP.
+</footer>
 
-    You know how I keep teasing you, calling you
-    "Dayan" and annoying you over the smallest
-    things. Honestly, most of the time, it's just
-    my silly way of expressing affection. I
-    genuinely love talking to you, spending time
-    with you and having those random conversations.
-    Sometimes I don't even realise how much I
-    tease you because it has become such a natural
-    part of our conversations. It's my little
-    language of caring, affection and friendship.
+<script>
 
-    <br><br>
+// Beautiful animated night sky
+const stars = document.getElementById('stars');
 
-    But I also understand that something funny
-    to me might not always be funny to you.
-    If I've ever crossed a line, made you
-    uncomfortable or said something that hurt
-    you, I am truly sorry. I never want my
-    teasing to become a reason for you to feel
-    bad. I genuinely care about you and our
-    friendship, and the last thing I'd want
-    is for my silly behaviour to spoil something
-    that means so much to me.
+for (let i = 0; i < 110; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
 
-    <br><br>
+    const size = Math.random() * 2 + 1;
 
-    There's just one thing I want you to know.
-    If something bothers you, if I say something
-    wrong or if you ever feel that I'm being
-    too annoying, please tell me. You can tell
-    me directly or even lightly. You don't have
-    to think twice before telling me how you feel.
-    I'll listen, understand and try my best
-    to make sure I don't repeat it.
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    star.style.animationDuration = (2 + Math.random() * 3) + 's';
 
-    <br><br>
+    stars.appendChild(star);
+}
 
-    Sometimes I overthink things, especially
-    when I feel that someone is becoming distant.
-    Maybe it's because I've experienced people
-    leaving without explaining what went wrong.
-    And honestly, I don't want that to happen
-    with us. I know I have my flaws, I know
-    I can be annoying, dramatic and sometimes
-    a little too much, but I never take our
-    friendship lightly.
+// Final surprise
+function reveal() {
+    document.getElementById('secret').style.display = 'block';
+    document.getElementById('surpriseButton').style.display = 'none';
 
-    <br><br>
+    document.getElementById('secret').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
 
-    I don't want us to stop talking over
-    misunderstandings or let little things
-    create unnecessary distance between us.
-    I'd rather we tell each other what's wrong,
-    laugh about our silly mistakes, sort things
-    out and continue with our usual conversations.
-    I don't expect everything to be perfect.
-    I just hope we can always be honest
-    with each other.
+</script>
 
-    <br><br>
-
-    And please don't mistake this apology
-    for me trying to say goodbye or create
-    distance. That's genuinely not what I want.
-    I'm saying all this because I want you
-    around, because I enjoy having you in my
-    life and because I want this friendship
-    to become something even more beautiful
-    with time.
-
-    <br><br>
-
-    I want more random calls, more endless
-    conversations, more stupid jokes, more
-    teasing, more laughter, more arguments
-    over absolutely nothing and more memories
-    that we'll remember for years. I want us
-    to experience all those things we've talked
-    about and all the little plans that are
-    still waiting to happen.
-
-    <br><br>
-
-    If I had my way, I'd want this friendship
-    to last till eternity. I want us to grow,
-    achieve our dreams, celebrate each other's
-    achievements and be there through the
-    difficult days too. I don't want this
-    to be just another friendship that
-    eventually becomes a memory. I want us
-    to keep making memories.
-
-    <br><br>
-
-    I'm not asking for a perfect friendship,
-    and I'm certainly not claiming to be
-    a perfect friend. I just want us to
-    understand each other, accept our little
-    imperfections, communicate openly and
-    never let unnecessary misunderstandings
-    come between us.
-
-    <br><br>
-
-    So, once again, I'm really sorry for
-    everything I've done wrong, intentionally
-    or unintentionally. Thank you for being
-    patient with me, for all the beautiful
-    conversations and for giving me a friendship
-    that I genuinely treasure.
-
-    <br><br>
-
-    <span class="highlight">
-    I don't want to lose what we have, Ritika.
-    I want to take care of it, make it stronger
-    and give it countless more beautiful
-    chapters. I'm really glad you're a part
-    of my life, and I hope we have a very
-    long way to go together.
-    </span>
-
-    <br><br>
-
-    I care about you so much, and I'm
-    genuinely grateful for this bond.
-    Here's to understanding each other
-    a little better and making this
-    year a beautiful one together.
-
-    <br><br>
-
-    <span class="highlight">
-    Sorry for all the annoyance,
-    but never sorry for being glad
-    that I met you. ❤️
-    </span>
-</p>
+</body>
+</html>

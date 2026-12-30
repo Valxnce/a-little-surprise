@@ -1,500 +1,148 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Ritika | 2027 ❤️</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-    background: #100d19;
-    color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(ellipse at 15% 20%, #63344f55, transparent 45%),
-      radial-gradient(ellipse at 85% 70%, #49366c55, transparent 45%),
-      #100d19;
-}
-
-.glow {
-    position: fixed;
-    width: 300px;
-    height: 300px;
-    background: #ed78ac;
-    filter: blur(160px);
-    opacity: .15;
-    border-radius: 50%;
-    top: 20%;
-    left: 30%;
-    pointer-events: none;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    padding: 25px 8%;
-    align-items: center;
-    border-bottom: 1px solid #ffffff12;
-}
-
-.logo {
-    font-family: 'Playfair Display';
-    font-size: 22px;
-    color: #f6b7d0;
-}
-
-.nav-tag {
-    color: #b8a8bd;
-    font-size: 12px;
-    letter-spacing: 3px;
-}
-
-.hero {
-    text-align: center;
-    padding: 110px 20px 90px;
-}
-
-.eyebrow {
-    color: #e9a8c5;
-    letter-spacing: 5px;
-    font-size: 11px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display';
-    font-size: clamp(48px, 9vw, 90px);
-    line-height: 1.12;
-    font-weight: 500;
-}
-
-.hero h1 span {
-    color: #efabc9;
-    font-style: italic;
-}
-
-.hero p {
-    color: #bcb0c3;
-    margin: 25px auto;
-    max-width: 500px;
-    line-height: 1.8;
-}
-
-.hero button, .surprise-btn {
-    background: linear-gradient(120deg, #e99cbd, #a77cc9);
-    border: none;
-    color: white;
-    padding: 15px 30px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 14px;
-    margin-top: 20px;
-    transition: .3s;
-}
-
-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 30px #e99cbd55;
-}
-
-.section {
-    padding: 65px 8%;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.section-heading {
-    margin-bottom: 35px;
-}
-
-.section-heading small {
-    color: #e9a8c5;
-    letter-spacing: 4px;
-    font-size: 11px;
-}
-
-.section-heading h2 {
-    font-family: 'Playfair Display';
-    font-size: 38px;
-    font-weight: 500;
-    margin-top: 12px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-}
-
-.card {
-    min-height: 255px;
-    padding: 32px;
-    border: 1px solid #ffffff18;
-    border-radius: 22px;
-    background: linear-gradient(145deg, #ffffff12, #ffffff04);
-    backdrop-filter: blur(15px);
-    transition: .4s;
-    position: relative;
-    overflow: hidden;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    border-color: #e99cbd77;
-    background: #ffffff12;
-}
-
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 22px;
-}
-
-.card h3 {
-    font-family: 'Playfair Display';
-    font-size: 27px;
-    color: #f5bfd5;
-    margin-bottom: 14px;
-}
-
-.card p {
-    color: #c9bfce;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.card-number {
-    position: absolute;
-    right: 25px;
-    bottom: 10px;
-    font-family: 'Playfair Display';
-    font-size: 55px;
-    color: #ffffff09;
-}
-
-.wide {
-    grid-column: span 2;
-    min-height: 210px;
-}
-
-.list {
-    margin-top: 22px;
-    display: grid;
-    gap: 13px;
-}
-
-.list-item {
-    border: 1px solid #ffffff17;
-    background: #ffffff08;
-    padding: 17px 20px;
-    border-radius: 14px;
-    color: #e5d9e7;
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    font-size: 14px;
-}
-
-.list-item span {
-    color: #f2a9c9;
-}
-
-.quote {
-    text-align: center;
-    padding: 100px 20px;
-    margin: 40px auto;
-    max-width: 800px;
-}
-
-.quote h2 {
-    font-family: 'Playfair Display';
-    font-size: clamp(28px, 5vw, 46px);
-    font-weight: 500;
-    line-height: 1.5;
-    color: #f4c5d9;
-}
-
-.quote p {
-    color: #a99aad;
-    margin-top: 25px;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
-
-.final-card {
-    max-width: 750px;
-    margin: 40px auto 100px;
-    padding: 60px 30px;
-    text-align: center;
-    border: 1px solid #e99cbd44;
-    border-radius: 25px;
-    background: linear-gradient(145deg, #a65c8530, #72518c20);
-}
-
-.final-card h2 {
-    font-family: 'Playfair Display';
-    font-size: 42px;
-    color: #f5c4da;
-}
-
-.final-card p {
-    color: #d1c4d5;
-    line-height: 1.9;
-    margin: 25px 0;
-}
-
-#secret {
-    display: none;
-    color: #ffd0e4;
-    line-height: 2;
-    margin-top: 30px;
-    animation: fade .9s ease;
-}
-
-footer {
-    text-align: center;
-    padding: 35px;
-    color: #82768b;
-    border-top: 1px solid #ffffff12;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-@keyframes fade {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:700px) {
-    .cards { grid-template-columns: 1fr; }
-    .wide { grid-column: span 1; }
-    .section { padding: 50px 6%; }
-    nav { padding: 20px 6%; }
-    .hero { padding: 85px 15px; }
-    .card { min-height: 220px; }
-}
-</style>
-</head>
-
-<body>
-
-<div class="background"></div>
-<div class="glow"></div>
-
-<nav>
-    <div class="logo">N & R ♡</div>
-    <div class="nav-tag">A NEW CHAPTER · 2027</div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-    <div class="eyebrow">A LITTLE NEW YEAR SURPRISE</div>
-
-    <h1>Dear <span>Ritika,</span><br>Here's to us.</h1>
-
-    <p>
-        Some people make ordinary days feel extraordinary.
-        Before another year begins, there's something
-        I want you to know.
-    </p>
-
-    <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
-        Explore your little surprise ↓
-    </button>
-</section>
-
-<!-- CARDS -->
-<section class="section" id="memories">
-
-    <div class="section-heading">
-        <small>A FEW THINGS FROM MY HEART</small>
-        <h2>Things I wanted to say.</h2>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="card-icon">♡</div>
-            <h3>Thank You.</h3>
-            <p>
-                Thank you for being here, for every conversation,
-                every laugh, every random topic and every little
-                moment that made my days better.
-                You probably don't realise how much some
-                ordinary conversations can mean.
-            </p>
-            <div class="card-number">01</div>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">🌷</div>
-            <h3>I'm Sorry.</h3>
-            <p>
-                I'm sorry for the times I may have hurt you,
-                misunderstood you or made things difficult.
-                I know words cannot undo everything,
-                but I genuinely want to do better.
-            </p>
-            <div class="card-number">02</div>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">✨</div>
-            <h3>New Beginnings.</h3>
-            <p>
-                A new year means another opportunity to grow,
-                learn, laugh and make beautiful memories.
-                Let's leave unnecessary worries behind
-                and welcome everything good that's coming.
-            </p>
-            <div class="card-number">03</div>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">🌙</div>
-            <h3>All The Little Things.</h3>
-            <p>
-                More random calls, silly jokes, endless
-                conversations, spontaneous plans and
-                moments that we'll remember long after
-                they've happened.
-            </p>
-            <div class="card-number">04</div>
-        </div>
-
-        <div class="card wide">
-            <div class="card-icon">💌</div>
-            <h3>One Thing I Really Hope For.</h3>
-            <p>
-                I hope we get to experience everything we've
-                talked about. The plans, the adventures,
-                the little dreams and even the unexpected
-                moments. Let's make this year a collection
-                of stories worth remembering.
-            </p>
-            <div class="card-number">05</div>
-        </div>
-
-    </div>
-</section>
-
-<!-- PLANS -->
-<section class="section">
-
-    <div class="section-heading">
-        <small>OUR LITTLE 2027 LIST</small>
-        <h2>Things we should do.</h2>
-    </div>
-
-    <div class="list">
-        <div class="list-item">
-            <span>✦</span> Make more unforgettable memories.
-        </div>
-        <div class="list-item">
-            <span>✦</span> Laugh at the most ridiculous things.
-        </div>
-        <div class="list-item">
-            <span>✦</span> Have conversations that last for hours.
-        </div>
-        <div class="list-item">
-            <span>✦</span> Support each other through difficult days.
-        </div>
-        <div class="list-item">
-            <span>✦</span> Celebrate even the smallest victories.
-        </div>
-        <div class="list-item">
-            <span>✦</span> Actually do all those things we've planned!
-        </div>
-    </div>
-
-</section>
-
-<!-- QUOTE -->
-<div class="quote">
-    <h2>
-        "I don't know everything this year has
-        waiting for us, but I'd love for it
-        to be a beautiful one."
-    </h2>
-    <p>— A THOUGHT FROM NIMISH</p>
-</div>
-
-<!-- FINAL -->
-<div class="final-card">
-
-    <div class="eyebrow">AND FINALLY...</div>
-
-    <h2>Let's make it ours. ❤️</h2>
-
-    <p>
-        No unrealistic promises.
-        No expectations of perfect days.
-        Just two people trying, growing,
-        understanding and making the most
-        of another beautiful year.
-    </p>
-
-    <button class="surprise-btn" onclick="showSecret()">
-        Open your final surprise ♡
-    </button>
-
-    <div id="secret">
-        Ritika, thank you for being a part of my story.
-
-        <br><br>
-
-        Here's to all the things we haven't done yet,
-        all the places we haven't been,
-        all the laughs we haven't shared,
-        and all the memories still waiting to happen.
-
-        <br><br>
-
-        <strong>Happy New Year, Ritika.</strong>
-
-        <br><br>
-
-        With love,<br>
-        <span style="font-family:'Playfair Display';font-size:27px;">
-            Nimish ♡
-        </span>
-    </div>
-
-</div>
-
-<footer>
-    MADE WITH LOVE · NIMISH → RITIKA · 2027
-</footer>
-
-<script>
-function showSecret() {
-    document.getElementById("secret").style.display = "block";
-
-    document.querySelector(".surprise-btn").style.display = "none";
-
-    document.getElementById("secret").scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
-</script>
-
-</body>
-</html>
+<p>
+    Ritika, first of all, I am genuinely sorry
+    for everything I've done wrong, for all the
+    times I've annoyed you, for every silly thing
+    I've said, and for all those moments when
+    my words or actions might have hurt you.
+
+    <br><br>
+
+    You know how I keep teasing you, calling you
+    "Dayan" and annoying you over the smallest
+    things. Honestly, most of the time, it's just
+    my silly way of expressing affection. I
+    genuinely love talking to you, spending time
+    with you and having those random conversations.
+    Sometimes I don't even realise how much I
+    tease you because it has become such a natural
+    part of our conversations. It's my little
+    language of caring, affection and friendship.
+
+    <br><br>
+
+    But I also understand that something funny
+    to me might not always be funny to you.
+    If I've ever crossed a line, made you
+    uncomfortable or said something that hurt
+    you, I am truly sorry. I never want my
+    teasing to become a reason for you to feel
+    bad. I genuinely care about you and our
+    friendship, and the last thing I'd want
+    is for my silly behaviour to spoil something
+    that means so much to me.
+
+    <br><br>
+
+    There's just one thing I want you to know.
+    If something bothers you, if I say something
+    wrong or if you ever feel that I'm being
+    too annoying, please tell me. You can tell
+    me directly or even lightly. You don't have
+    to think twice before telling me how you feel.
+    I'll listen, understand and try my best
+    to make sure I don't repeat it.
+
+    <br><br>
+
+    Sometimes I overthink things, especially
+    when I feel that someone is becoming distant.
+    Maybe it's because I've experienced people
+    leaving without explaining what went wrong.
+    And honestly, I don't want that to happen
+    with us. I know I have my flaws, I know
+    I can be annoying, dramatic and sometimes
+    a little too much, but I never take our
+    friendship lightly.
+
+    <br><br>
+
+    I don't want us to stop talking over
+    misunderstandings or let little things
+    create unnecessary distance between us.
+    I'd rather we tell each other what's wrong,
+    laugh about our silly mistakes, sort things
+    out and continue with our usual conversations.
+    I don't expect everything to be perfect.
+    I just hope we can always be honest
+    with each other.
+
+    <br><br>
+
+    And please don't mistake this apology
+    for me trying to say goodbye or create
+    distance. That's genuinely not what I want.
+    I'm saying all this because I want you
+    around, because I enjoy having you in my
+    life and because I want this friendship
+    to become something even more beautiful
+    with time.
+
+    <br><br>
+
+    I want more random calls, more endless
+    conversations, more stupid jokes, more
+    teasing, more laughter, more arguments
+    over absolutely nothing and more memories
+    that we'll remember for years. I want us
+    to experience all those things we've talked
+    about and all the little plans that are
+    still waiting to happen.
+
+    <br><br>
+
+    If I had my way, I'd want this friendship
+    to last till eternity. I want us to grow,
+    achieve our dreams, celebrate each other's
+    achievements and be there through the
+    difficult days too. I don't want this
+    to be just another friendship that
+    eventually becomes a memory. I want us
+    to keep making memories.
+
+    <br><br>
+
+    I'm not asking for a perfect friendship,
+    and I'm certainly not claiming to be
+    a perfect friend. I just want us to
+    understand each other, accept our little
+    imperfections, communicate openly and
+    never let unnecessary misunderstandings
+    come between us.
+
+    <br><br>
+
+    So, once again, I'm really sorry for
+    everything I've done wrong, intentionally
+    or unintentionally. Thank you for being
+    patient with me, for all the beautiful
+    conversations and for giving me a friendship
+    that I genuinely treasure.
+
+    <br><br>
+
+    <span class="highlight">
+    I don't want to lose what we have, Ritika.
+    I want to take care of it, make it stronger
+    and give it countless more beautiful
+    chapters. I'm really glad you're a part
+    of my life, and I hope we have a very
+    long way to go together.
+    </span>
+
+    <br><br>
+
+    I care about you so much, and I'm
+    genuinely grateful for this bond.
+    Here's to understanding each other
+    a little better and making this
+    year a beautiful one together.
+
+    <br><br>
+
+    <span class="highlight">
+    Sorry for all the annoyance,
+    but never sorry for being glad
+    that I met you. ❤️
+    </span>
+</p>

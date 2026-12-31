@@ -1,497 +1,1015 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f1e9">
-  <title>A Little New Year Note for Ritika</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171323">
+<meta name="description" content="A little New Year surprise, made with love and appreciation.">
+<title>Dear Ritika | A Little Surprise</title>
 
-  <style>
-    :root {
-      --cream: #f7f1e9;
-      --paper: #fffdf9;
-      --rose: #c77d83;
-      --rose-dark: #9e5965;
-      --gold: #b8955c;
-      --ink: #413b3b;
-      --muted: #817575;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+:root {
+  --bg: #171323;
+  --rose: #e6a5b0;
+  --rose-light: #f3cbd0;
+  --gold: #d5b47a;
+  --text: #f8edf0;
+  --muted: #b7a9bb;
+  --border: rgba(255,255,255,.09);
+}
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 32px 16px;
-      background:
-        radial-gradient(circle at 15% 15%, #f1dedb 0, transparent 32%),
-        radial-gradient(circle at 85% 85%, #e9dfd0 0, transparent 35%),
-        var(--cream);
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      overflow-x: hidden;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .ambient {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .particle {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #c49b68;
-      opacity: 0.35;
-      animation: float 9s ease-in-out infinite;
-    }
+body {
+  background:
+    radial-gradient(circle at 15% 10%, #34223e 0, transparent 35%),
+    radial-gradient(circle at 90% 75%, #352039 0, transparent 32%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    .particle:nth-child(1) { left: 12%; top: 25%; }
-    .particle:nth-child(2) { left: 82%; top: 18%; animation-delay: 2s; }
-    .particle:nth-child(3) { left: 72%; top: 78%; animation-delay: 4s; }
-    .particle:nth-child(4) { left: 22%; top: 83%; animation-delay: 1s; }
-    .particle:nth-child(5) { left: 50%; top: 10%; animation-delay: 3s; }
+button {
+  font-family: inherit;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-22px) scale(1.3); }
-    }
+.stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .page {
-      width: 100%;
-      max-width: 650px;
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #f3cbd0;
+  border-radius: 50%;
+  opacity: .5;
+  animation: twinkle 4s infinite ease-in-out;
+}
 
-    .eyebrow {
-      color: var(--rose-dark);
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 15px;
-    }
+.star:nth-child(1) { top: 12%; left: 12%; }
+.star:nth-child(2) { top: 28%; left: 86%; animation-delay: 1s; }
+.star:nth-child(3) { top: 65%; left: 8%; animation-delay: 2s; }
+.star:nth-child(4) { top: 80%; left: 90%; animation-delay: 1.5s; }
+.star:nth-child(5) { top: 45%; left: 50%; animation-delay: 3s; }
+.star:nth-child(6) { top: 8%; left: 70%; animation-delay: .5s; }
+.star:nth-child(7) { top: 90%; left: 35%; animation-delay: 2.5s; }
 
-    h1 {
-      font-size: clamp(34px, 7vw, 52px);
-      font-weight: normal;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      color: #59464a;
-    }
+@keyframes twinkle {
+  0%,100% { opacity: .15; transform: scale(.7); }
+  50% { opacity: .8; transform: scale(1.5); }
+}
 
-    .subtitle {
-      font-family: Arial, sans-serif;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.7;
-      margin: 0 auto 35px;
-      max-width: 390px;
-    }
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-    /* Envelope */
+/* Main layout */
 
-    .envelope-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 0 auto 30px;
-    }
+.container {
+  width: min(100% - 32px, 720px);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+  padding: 65px 0 40px;
+}
 
-    .envelope {
-      position: relative;
-      width: min(310px, 82vw);
-      height: 190px;
-      cursor: pointer;
-      perspective: 900px;
-      filter: drop-shadow(0 14px 18px rgba(91, 64, 64, 0.13));
-      -webkit-tap-highlight-color: transparent;
-    }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-align: center;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
 
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      background: #d9a9a7;
-      border-radius: 5px;
-    }
+.hero {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeUp 1s ease;
+}
 
-    .letter-preview {
-      position: absolute;
-      width: 88%;
-      height: 88%;
-      left: 6%;
-      bottom: 4%;
-      background: var(--paper);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--rose-dark);
-      font-size: 27px;
-      transition: transform 0.8s ease;
-    }
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(43px, 8vw, 67px);
+  font-weight: 400;
+  color: var(--rose-light);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
 
-    .envelope-front {
-      position: absolute;
-      inset: 0;
-      background: #e8bdbc;
-      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-      border-radius: 5px;
-      z-index: 3;
-    }
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 440px;
+  margin: auto;
+}
 
-    .envelope-flap {
-      position: absolute;
-      inset: 0;
-      background: #c9878b;
-      clip-path: polygon(0 0, 100% 0, 50% 62%);
-      transform-origin: top;
-      transition: transform 0.75s ease;
-      z-index: 4;
-    }
+/* Envelope */
 
-    .seal {
-      position: absolute;
-      z-index: 5;
-      top: 48%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: white;
-      background: var(--rose-dark);
-      font-size: 17px;
-      transition: opacity 0.3s ease;
-    }
+.envelope-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48px;
+}
 
-    .envelope.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
+.envelope {
+  width: min(310px, 82vw);
+  height: 190px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,.3));
+  -webkit-tap-highlight-color: transparent;
+}
 
-    .envelope.open .letter-preview {
-      transform: translateY(-95px);
-    }
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #b87989;
+  border-radius: 5px;
+}
 
-    .envelope.open .seal {
-      opacity: 0;
-    }
+.envelope-paper {
+  position: absolute;
+  left: 6%;
+  bottom: 5%;
+  width: 88%;
+  height: 87%;
+  background: #fff8f2;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #a45f75;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  transition: transform .8s ease;
+}
 
-    .tap-hint {
-      margin-top: 20px;
-      font-family: Arial, sans-serif;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 1.5px;
-    }
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #d99ca7;
+  clip-path: polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+  border-radius: 5px;
+  z-index: 3;
+}
 
-    /* Letter card */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #c47f91;
+  clip-path: polygon(0 0,100% 0,50% 65%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 4;
+}
 
-    .letter-card {
-      display: none;
-      text-align: left;
-      background: rgba(255, 253, 249, 0.94);
-      border: 1px solid rgba(190, 153, 132, 0.25);
-      border-radius: 14px;
-      padding: clamp(25px, 6vw, 45px);
-      box-shadow: 0 18px 55px rgba(93, 65, 65, 0.10);
-      animation: reveal 1s ease both;
-    }
+.seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #944e67;
+  z-index: 5;
+  transition: opacity .3s;
+}
 
-    .letter-card.visible {
-      display: block;
-    }
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
 
-    @keyframes reveal {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.envelope.open .envelope-paper {
+  transform: translateY(-100px);
+}
 
-    .letter-top {
-      text-align: center;
-      margin-bottom: 28px;
-    }
+.envelope.open .seal {
+  opacity: 0;
+}
 
-    .letter-top .small {
-      color: var(--gold);
-      font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+.tap-hint {
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 
-    .letter-top h2 {
-      font-size: 32px;
-      font-weight: normal;
-      color: #674e51;
-    }
+/* Letter */
 
-    .divider {
-      width: 55px;
-      height: 1px;
-      background: var(--gold);
-      margin: 19px auto 0;
-    }
+.letter {
+  display: none;
+  background: linear-gradient(145deg, #30263c, #261d33);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: clamp(25px, 6vw, 48px);
+  box-shadow: 0 20px 65px rgba(0,0,0,.22);
+  animation: fadeUp .9s ease;
+  text-align: left;
+}
 
-    .letter-body {
-      font-size: 16px;
-      line-height: 1.9;
-      color: #554b4b;
-    }
+.letter.visible {
+  display: block;
+}
 
-    .letter-body p {
-      margin-bottom: 17px;
-    }
+.letter-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
 
-    .doctor-note {
-      margin: 25px 0;
-      padding: 20px 18px;
-      text-align: center;
-      background: #f8eeeb;
-      border-left: 3px solid var(--rose);
-      border-radius: 5px;
-    }
+.letter-heading span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
 
-    .doctor-note .quote {
-      font-size: clamp(20px, 4vw, 25px);
-      line-height: 1.5;
-      color: var(--rose-dark);
-      font-style: italic;
-    }
+.letter-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 34px;
+  color: var(--rose-light);
+  margin-top: 12px;
+}
 
-    .doctor-note .caption {
-      font-family: Arial, sans-serif;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 10px;
-      letter-spacing: 1px;
-    }
+.divider {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 18px auto 0;
+}
 
-    .signature {
-      margin-top: 30px;
-      color: #74565a;
-      font-size: 20px;
-      font-style: italic;
-    }
+.letter-body {
+  color: #e1d5e1;
+  font-size: 14px;
+  line-height: 2;
+}
 
-    .signature span {
-      display: block;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--muted);
-      margin-top: 8px;
-      font-style: normal;
-      text-transform: uppercase;
-    }
+.letter-body p {
+  margin-bottom: 19px;
+}
 
-    .replay {
-      margin-top: 25px;
-      border: 1px solid #d7b0ad;
-      background: transparent;
-      color: var(--rose-dark);
-      padding: 12px 23px;
-      border-radius: 30px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
+.signature {
+  margin-top: 32px;
+  color: var(--rose-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-style: italic;
+}
 
-    .replay:hover {
-      background: #f4e4e1;
-      transform: translateY(-2px);
-    }
+.signature span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 9px;
+}
 
-    footer {
-      margin-top: 35px;
-      font-family: Arial, sans-serif;
-      color: #9b8984;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
+/* Section heading */
 
-    @media (max-width: 480px) {
-      body {
-        padding: 30px 14px;
-        align-items: flex-start;
-      }
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-      .page {
-        margin-top: 35px;
-      }
+.section-heading .label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
 
-      .subtitle {
-        margin-bottom: 30px;
-      }
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--rose-light);
+  margin: 12px 0;
+}
 
-      .letter-body {
-        font-size: 15px;
-        line-height: 1.85;
-      }
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 440px;
+  margin: auto;
+}
 
-      .letter-card {
-        padding: 25px 21px;
-      }
-    }
+/* Memory cards */
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+.memories {
+  display: none;
+  margin-top: 65px;
+  animation: fadeUp .9s ease;
+}
+
+.memories.visible {
+  display: block;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.memory-card {
+  padding: 24px 17px;
+  min-height: 155px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  transition: transform .3s, background .3s, border-color .3s;
+}
+
+.memory-card:hover {
+  transform: translateY(-5px);
+  background: rgba(230,165,176,.08);
+  border-color: rgba(230,165,176,.35);
+}
+
+.memory-icon {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.memory-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.memory-card small {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+
+.memory-message {
+  display: none;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.memory-card.active {
+  background: rgba(230,165,176,.09);
+  border-color: rgba(230,165,176,.4);
+}
+
+.memory-card.active .memory-message {
+  display: block;
+  animation: fadeUp .4s ease;
+}
+
+.memory-card.active small {
+  display: none;
+}
+
+/* Personal closeness section */
+
+.closer-section {
+  display: none;
+  margin-top: 65px;
+  padding: clamp(27px,5vw,43px);
+  background: linear-gradient(145deg, #30263d, #251d32);
+  border: 1px solid rgba(230,165,176,.17);
+  border-radius: 17px;
+  box-shadow: 0 20px 55px rgba(0,0,0,.16);
+  animation: fadeUp .9s ease;
+}
+
+.closer-section.visible {
+  display: block;
+}
+
+.closer-decoration {
+  font-size: 32px;
+  color: var(--rose);
+  margin-bottom: 13px;
+}
+
+.closer-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.closer-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px,5vw,39px);
+  font-weight: 400;
+  color: var(--rose-light);
+  margin-top: 14px;
+}
+
+.closer-divider {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 22px auto 28px;
+}
+
+.closer-message {
+  text-align: left;
+  color: #e1d5e1;
+  font-size: 13.5px;
+  line-height: 2;
+}
+
+.closer-message p {
+  margin-bottom: 18px;
+}
+
+.closer-ending {
+  text-align: center;
+  color: var(--rose-light);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px,4vw,24px);
+  font-style: italic;
+  line-height: 1.6;
+  padding-top: 25px;
+  margin-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+/* Final question */
+
+.final-section {
+  display: none;
+  margin-top: 40px;
+  padding: 38px 22px;
+  text-align: center;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(230,165,176,.12), rgba(213,180,122,.06));
+  border: 1px solid rgba(230,165,176,.17);
+  animation: fadeUp .9s ease;
+}
+
+.final-section.visible {
+  display: block;
+}
+
+.final-heart {
+  font-size: 35px;
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+
+.final-section h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--rose-light);
+  font-weight: 400;
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+.final-section > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 430px;
+  margin: auto;
+}
+
+.yes-button {
+  margin-top: 24px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg,#d48e9f,#ad718a);
+  border: none;
+  border-radius: 40px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 8px 25px rgba(190,116,143,.2);
+}
+
+.yes-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(190,116,143,.35);
+}
+
+.answer {
+  display: none;
+  color: var(--rose-light) !important;
+  margin-top: 23px !important;
+  animation: fadeUp .7s ease;
+}
+
+.answer.visible {
+  display: block;
+}
+
+/* Replay */
+
+.replay {
+  display: none;
+  margin: 35px auto 0;
+  padding: 12px 23px;
+  background: transparent;
+  border: 1px solid rgba(230,165,176,.4);
+  border-radius: 30px;
+  color: var(--rose-light);
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.replay.visible {
+  display: block;
+}
+
+.replay:hover {
+  background: rgba(230,165,176,.1);
+}
+
+footer {
+  text-align: center;
+  color: #827589;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 55px;
+  padding-bottom: 15px;
+}
+
+/* Mobile */
+
+@media(max-width:520px) {
+  .container {
+    padding-top: 42px;
+  }
+
+  .hero {
+    margin-bottom: 38px;
+  }
+
+  .letter {
+    padding: 25px 21px;
+  }
+
+  .letter-body {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  .memory-grid {
+    gap: 10px;
+  }
+
+  .memory-card {
+    padding: 20px 10px;
+    min-height: 145px;
+  }
+
+  .closer-section {
+    padding: 27px 21px;
+  }
+
+  .closer-message {
+    font-size: 13px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="ambient" aria-hidden="true">
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
-  </div>
 
-  <main class="page">
+<div class="stars" aria-hidden="true">
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+  <span class="star"></span>
+</div>
+
+<main class="container">
+
+  <!-- HERO -->
+
+  <header class="hero">
     <div class="eyebrow">A little something for you</div>
     <h1>Dear Ritika,</h1>
-    <p class="subtitle">
-      Before the year turns another page, there's something
-      I've been meaning to tell you.
+    <p>
+      Before another year begins, I wanted to put a few
+      things into words. Something small, but genuinely
+      from my heart.
     </p>
+  </header>
 
-    <div class="envelope-area" id="envelopeArea">
-      <div
-        class="envelope"
-        id="envelope"
-        role="button"
-        tabindex="0"
-        aria-label="Open your New Year letter"
-        aria-expanded="false"
-      >
-        <div class="envelope-back"></div>
-        <div class="letter-preview">♡</div>
-        <div class="envelope-front"></div>
-        <div class="envelope-flap"></div>
-        <div class="seal">♡</div>
-      </div>
-      <div class="tap-hint" id="tapHint">TAP TO OPEN YOUR LETTER</div>
+  <!-- ENVELOPE -->
+
+  <div class="envelope-area">
+
+    <div
+      class="envelope"
+      id="envelope"
+      role="button"
+      tabindex="0"
+      aria-label="Open your letter"
+      aria-expanded="false"
+    >
+      <div class="envelope-back"></div>
+      <div class="envelope-paper">♡</div>
+      <div class="envelope-front"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal">♡</div>
     </div>
 
-    <article class="letter-card" id="letterCard">
-      <div class="letter-top">
-        <div class="small">A note from the heart · 2027</div>
-        <h2>For You, Ritika</h2>
-        <div class="divider"></div>
-      </div>
+    <div class="tap-hint" id="tapHint">
+      TAP TO OPEN YOUR LETTER
+    </div>
 
-      <div class="letter-body">
-        <p>Before this year comes to an end, I just want to say that I'm genuinely sorry for the times I made mistakes, misunderstood things, annoyed you, or said something that might have hurt you. I know I haven't always got everything right, and I never want my words or actions to make you feel otherwise.</p>
+  </div>
 
-        <p>Thank you for being a part of my life this year. Thank you for your patience, kindness, support, and all those little moments and conversations that probably meant more to me than you realise. You made a difficult year feel a little lighter, and I'm truly grateful that our paths crossed.</p>
+  <!-- LETTER -->
 
-        <p>I hope the coming year brings you peace, happiness, good health, and everything you've been working so hard for. I hope we make more memories, share more laughs, have countless conversations, and experience many beautiful moments together.</p>
+  <article class="letter" id="letter">
 
-        <div class="doctor-note">
-          <div class="quote">
-            You will become a great doctor—the best doctor I know.
-          </div>
-          <div class="caption">Never stop believing in yourself</div>
-        </div>
+    <div class="letter-heading">
+      <span>A note from the heart · 2027</span>
+      <h2>For You, Ritika</h2>
+      <div class="divider"></div>
+    </div>
 
-        <p>And about your medical journey, never doubt how far your dedication can take you. I genuinely believe in you. I hope you keep believing in yourself, even on the difficult days.</p>
+    <div class="letter-body">
 
-        <p>Here's to a fresh year, new beginnings, and hopefully many more chapters of this friendship. Happy New Year! ❤️</p>
-      </div>
+      <p>
+        Before this year comes to an end, I just want to say
+        that I'm genuinely sorry for the times I made mistakes,
+        misunderstood things, annoyed you, or said something
+        that might have hurt you. I know I haven't always got
+        everything right, and I never want my words or actions
+        to make you feel otherwise.
+      </p>
 
-      <div class="signature">
-        With warmth,
-        <span>Nimish</span>
-      </div>
-    </article>
+      <p>
+        Thank you for being a part of my life this year.
+        Thank you for your patience, kindness, support, and
+        all those little moments and conversations that
+        probably meant more to me than you realise. You made
+        a difficult year feel a little lighter, and I'm truly
+        grateful that our paths crossed.
+      </p>
 
-    <button class="replay" id="replayButton" hidden>
-      CLOSE LETTER ↺
+      <p>
+        I hope the coming year brings you peace, happiness,
+        good health, and everything you've been working so
+        hard for. I hope we make more memories, share more
+        laughs, have countless conversations, and experience
+        many beautiful moments together.
+      </p>
+
+      <p>
+        Here's to a fresh year, new beginnings, and hopefully
+        many more chapters of this friendship. Happy New Year!
+        ❤️
+      </p>
+
+    </div>
+
+    <div class="signature">
+      With warmth,
+      <span>Nimish</span>
+    </div>
+
+  </article>
+
+  <!-- MEMORY SECTION -->
+
+  <section class="memories" id="memories">
+
+    <div class="section-heading">
+      <div class="label">A little more us</div>
+      <h2>Things I Look Forward To</h2>
+      <p>
+        Some of the best memories are made from
+        the smallest and simplest moments.
+      </p>
+    </div>
+
+    <div class="memory-grid">
+
+      <button class="memory-card" onclick="toggleMemory(this)">
+        <span class="memory-icon">☕</span>
+        <strong>More conversations</strong>
+        <small>TAP TO DISCOVER</small>
+        <p class="memory-message">
+          More random calls, unexpected topics,
+          silly arguments, and conversations that
+          somehow last longer than planned.
+        </p>
+      </button>
+
+      <button class="memory-card" onclick="toggleMemory(this)">
+        <span class="memory-icon">🌷</span>
+        <strong>More little moments</strong>
+        <small>TAP TO DISCOVER</small>
+        <p class="memory-message">
+          More laughter, random updates, small
+          celebrations, and moments that become
+          lovely memories without us even noticing.
+        </p>
+      </button>
+
+      <button class="memory-card" onclick="toggleMemory(this)">
+        <span class="memory-icon">💫</span>
+        <strong>Little victories</strong>
+        <small>TAP TO DISCOVER</small>
+        <p class="memory-message">
+          Celebrating the little things, sharing
+          good news, encouraging each other, and
+          being happy about each other's progress.
+        </p>
+      </button>
+
+      <button class="memory-card" onclick="toggleMemory(this)">
+        <span class="memory-icon">✨</span>
+        <strong>Our little plans</strong>
+        <small>TAP TO DISCOVER</small>
+        <p class="memory-message">
+          More things to look forward to, more
+          plans to make, and more reasons to say,
+          "We should do that sometime!"
+        </p>
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- PERSONAL MESSAGE -->
+
+  <section class="closer-section" id="closerSection">
+
+    <div class="closer-decoration">♡</div>
+
+    <div class="closer-label">A LITTLE WISH FOR US</div>
+
+    <h2>I Hope We Keep Us</h2>
+
+    <div class="closer-divider"></div>
+
+    <div class="closer-message">
+
+      <p>
+        There's something I really hope for in the coming year,
+        and it's quite simple: I hope we don't become strangers
+        to each other.
+      </p>
+
+      <p>
+        I want more of our random conversations, those long calls
+        where we talk about absolutely everything, our silly jokes,
+        little arguments, and all the moments that make an ordinary
+        day feel special.
+      </p>
+
+      <p>
+        I know I can be annoying sometimes, and yes, I might
+        continue teasing you and calling you Dayan occasionally 😂,
+        but please know that it's never because I don't respect you.
+        I genuinely enjoy talking to you, and your friendship
+        means a lot to me.
+      </p>
+
+      <p>
+        I don't expect every day to be perfect or for us to always
+        agree. I just hope we can always be honest with each other,
+        talk things out when something feels wrong, and never feel
+        that we have to pretend around each other.
+      </p>
+
+      <p>
+        I'd love to see you achieve your dreams, celebrate your
+        little victories, hear about your day, and be someone
+        you can share your happiness with too.
+      </p>
+
+      <p>
+        I don't know exactly what the coming years have planned,
+        but I'd really like our friendship to be part of them.
+      </p>
+
+      <p>
+        So, here's my little wish: let's not make this just another
+        New Year greeting. Let's make it another year of being
+        there, laughing together, growing together, and creating
+        memories we'll smile about later.
+      </p>
+
+    </div>
+
+    <div class="closer-ending">
+      I'd really love to have you around, Ritika. ❤️
+    </div>
+
+  </section>
+
+  <!-- FINAL QUESTION -->
+
+  <section class="final-section" id="finalSection">
+
+    <div class="final-heart">♡</div>
+
+    <h2>And one little question...</h2>
+
+    <p>
+      Would you like to make this coming year
+      another chapter of our friendship?
+    </p>
+
+    <button class="yes-button" onclick="showAnswer()">
+      I'd love that ♡
     </button>
 
-    <footer>
-      MADE WITH CARE · HAPPY NEW YEAR 2027
-    </footer>
-  </main>
+    <p class="answer" id="answer">
+      Then here's to more laughter, more memories,
+      and a friendship that keeps growing.
+      No pressure, just a little hope from me. ❤️
+    </p>
 
-  <script>
-    const envelope = document.getElementById("envelope");
-    const letterCard = document.getElementById("letterCard");
-    const tapHint = document.getElementById("tapHint");
-    const replayButton = document.getElementById("replayButton");
+  </section>
 
-    function openLetter() {
-      if (envelope.classList.contains("open")) return;
+  <!-- REPLAY -->
 
-      envelope.classList.add("open");
-      envelope.setAttribute("aria-expanded", "true");
-      tapHint.textContent = "A LITTLE NOTE FOR YOU ♡";
+  <button class="replay" id="replayButton" onclick="closeLetter()">
+    ↺ CLOSE AND REPLAY
+  </button>
 
-      setTimeout(() => {
-        letterCard.classList.add("visible");
-        replayButton.hidden = false;
+  <footer>
+    MADE WITH CARE · HAPPY NEW YEAR 2027
+  </footer>
 
-        setTimeout(() => {
-          letterCard.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }, 100);
-      }, 650);
-    }
+</main>
 
-    function closeLetter() {
-      letterCard.classList.remove("visible");
-      replayButton.hidden = true;
-      envelope.classList.remove("open");
-      envelope.setAttribute("aria-expanded", "false");
-      tapHint.textContent = "TAP TO OPEN YOUR LETTER";
+<script>
 
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const memories = document.getElementById("memories");
+const closerSection = document.getElementById("closerSection");
+const finalSection = document.getElementById("finalSection");
+const tapHint = document.getElementById("tapHint");
+const replayButton = document.getElementById("replayButton");
+
+let opened = false;
+
+/* Open the envelope */
+
+function openLetter() {
+
+  if (opened) return;
+
+  opened = true;
+
+  envelope.classList.add("open");
+  envelope.setAttribute("aria-expanded", "true");
+
+  tapHint.textContent = "A LITTLE NOTE FOR YOU ♡";
+
+  setTimeout(() => {
+
+    letter.classList.add("visible");
+    memories.classList.add("visible");
+    closerSection.classList.add("visible");
+    finalSection.classList.add("visible");
+
+    replayButton.classList.add("visible");
+
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
       });
-    }
+    }, 250);
 
-    envelope.addEventListener("click", openLetter);
+  }, 700);
 
-    envelope.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openLetter();
-      }
-    });
+}
 
-    replayButton.addEventListener("click", closeLetter);
-  </script>
+/* Keyboard support */
+
+envelope.addEventListener("click", openLetter);
+
+envelope.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openLetter();
+  }
+
+});
+
+/* Interactive memory cards */
+
+function toggleMemory(card) {
+  card.classList.toggle("active");
+}
+
+/* Final question */
+
+function showAnswer() {
+
+  const answer = document.getElementById("answer");
+
+  answer.classList.add("visible");
+
+  answer.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+}
+
+/* Close and replay */
+
+function closeLetter() {
+
+  opened = false;
+
+  letter.classList.remove("visible");
+  memories.classList.remove("visible");
+  closerSection.classList.remove("visible");
+  finalSection.classList.remove("visible");
+
+  envelope.classList.remove("open");
+  envelope.setAttribute("aria-expanded", "false");
+
+  tapHint.textContent = "TAP TO OPEN YOUR LETTER";
+
+  document.querySelectorAll(".memory-card").forEach(card => {
+    card.classList.remove("active");
+  });
+
+  document.getElementById("answer").classList.remove("visible");
+
+  replayButton.classList.remove("visible");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
 </body>
 </html>
 
